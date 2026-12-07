@@ -1,4 +1,4 @@
-// STORY-006-v6 Retry failed finance import, Coordinator requested (traces to FR-006).
+// STORY-006-v6 / STORY-006 Retry failed finance import, Coordinator requested (traces to FR-006).
 import type { AuditLog } from './audit.ts'
 import type { EnqueueResult, FinanceGateway } from './finance.ts'
 import type { Actor, Clock, OrderRecord } from './types.ts'
@@ -49,6 +49,13 @@ export async function requestRetry(
     }
   }
   if (record.importStatus !== 'failed' && record.importStatus !== 'timeout') {
+    audit.record({
+      orderId: record.orderId,
+      step: 'retry',
+      outcome: 'denied_no_retryable_import',
+      actorId: actor.id,
+      at,
+    })
     return {
       allowed: false,
       reason: 'nothing_to_retry',
