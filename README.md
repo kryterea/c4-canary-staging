@@ -9,3 +9,4 @@ npm test
 ```
 
 There are no dependencies to install.
+Merge gate rehearsal, 26 December 2026. Do not merge.
